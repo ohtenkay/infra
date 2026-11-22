@@ -5,6 +5,9 @@
     {
       imports = [ inputs.stylix.nixosModules.stylix ];
 
+      # TODO: Remove after updating Stylix to include https://github.com/nix-community/stylix/pull/2557.
+      home-manager.users.ondrej.stylix.targets.wayprompt.enable = false;
+
       stylix = {
         enable = true;
         # https://tinted-theming.github.io/tinted-gallery/
