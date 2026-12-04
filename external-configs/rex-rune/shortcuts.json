@@ -1,0 +1,13 @@
+{
+  "shortcuts": [
+    { "keys": "ctrl+alt+1", "action": "client.tab.goto", "args": { "index": 1 } },
+    { "keys": "ctrl+alt+2", "action": "client.tab.goto", "args": { "index": 2 } },
+    { "keys": "ctrl+alt+3", "action": "client.tab.goto", "args": { "index": 3 } },
+    { "keys": "ctrl+alt+4", "action": "client.tab.goto", "args": { "index": 4 } },
+    { "keys": "ctrl+alt+5", "action": "client.tab.goto", "args": { "index": 5 } },
+    { "keys": "ctrl+alt+6", "action": "client.tab.goto", "args": { "index": 6 } },
+    { "keys": "ctrl+alt+7", "action": "client.tab.goto", "args": { "index": 7 } },
+    { "keys": "ctrl+alt+8", "action": "client.tab.goto", "args": { "index": 8 } },
+    { "keys": "ctrl+alt+9", "action": "client.tab.goto", "args": { "index": 9 } }
+  ]
+}

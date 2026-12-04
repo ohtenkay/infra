@@ -10,6 +10,8 @@
     home-manager.users.ondrej = { config, lib, ... }: {
       imports = [ inputs.rex.homeManagerModules.default ];
 
+      xdg.configFile."rex-rune/shortcuts.json".source = ../../external-configs/rex-rune/shortcuts.json;
+
       xdg.configFile."rex-rune/themes/kanagawa-dragon.toml".source =
         pkgs.replaceVars ../../external-configs/rex-rune/themes/kanagawa-dragon.toml
           {
