@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   flake.modules.nixos.noctalia =
     { lib, ... }:
@@ -10,8 +9,6 @@
       hardware.bluetooth.enable = true;
 
       home-manager.users.ondrej = {
-        imports = [ inputs.noctalia.homeModules.default ];
-
         programs.noctalia = {
           enable = true;
           systemd.enable = true;
