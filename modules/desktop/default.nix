@@ -7,6 +7,8 @@ in
     imports = [
       nixos.niri
       nixos.kitty
+      nixos.rex
+      nixos.tailscale-desktop
       nixos.firefox
       nixos.nordvpn-desktop
       nixos.greeter
