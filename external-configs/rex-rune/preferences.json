@@ -1,0 +1,6 @@
+{
+  "chrome_theme": "custom:kanagawa-dragon",
+  "match_system_appearance": false,
+  "terminal_theme": "follow_chrome",
+  "terminal_theme_chosen": true
+}
