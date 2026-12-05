@@ -17,6 +17,7 @@
           };
           initContent = ''
             eval "$(oh-my-posh init zsh --config $HOME/.config/ohmyposh/config.toml)"
+            ${builtins.readFile ../../external-configs/rex-rune/zsh-cursor.zsh}
           '';
         };
 

@@ -1,5 +1,7 @@
 {
   "chrome_theme": "custom:kanagawa-dragon",
+  "font_family": "JetBrainsMono Nerd Font Mono",
+  "font_size": 17,
   "match_system_appearance": false,
   "terminal_theme": "follow_chrome",
   "terminal_theme_chosen": true
