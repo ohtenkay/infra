@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
-    rex-rune.url = "github:shuv1337/rex-rune/v0.16.3";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.16.5";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
