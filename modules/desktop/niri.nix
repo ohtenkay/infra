@@ -104,7 +104,7 @@
                 };
               }
               { workspace._args = [ "9" ]; }
-              { spawn-at-startup._args = [ "kitty" ]; }
+              { spawn-at-startup._args = [ "rex-rune" ]; }
               { spawn-at-startup._args = [ "firefox" ]; }
               { spawn-at-startup._args = [ "${emulatorToolbar}/bin/park-emulator-toolbar" ]; }
               {
@@ -115,7 +115,7 @@
               }
               {
                 window-rule = {
-                  match._props.app-id = "^kitty$";
+                  match._props.app-id = "^(kitty|dev\\.shuv\\.rex-rune)$";
                   draw-border-with-background = false;
                 };
               }
@@ -123,7 +123,7 @@
                 window-rule._children = [
                   {
                     match._props = {
-                      app-id = "^kitty$";
+                      app-id = "^dev\\.shuv\\.rex-rune$";
                       at-startup = true;
                     };
                   }
@@ -169,7 +169,7 @@
 
             binds = {
               # Terminal
-              "Mod+Return".spawn = [ "kitty" ];
+              "Mod+Return".spawn = [ "rex-rune" ];
 
               # Hotkey overlay
               "Mod+Shift+Slash".show-hotkey-overlay = { };

@@ -12,8 +12,18 @@
 
     users.users.ondrej.linger = true;
 
-    home-manager.users.ondrej = { config, lib, ... }: {
+    home-manager.users.ondrej = { config, lib, osConfig, ... }: {
       imports = [ inputs.rex.homeManagerModules.default ];
+
+      home.sessionVariables.TERMINAL = "rex-rune";
+
+      xdg.terminal-exec = {
+        enable = true;
+        settings.default = [
+          "dev.shuv.rex-rune.desktop"
+          "kitty.desktop"
+        ];
+      };
 
       xdg.configFile."rex-rune/shortcuts.json".source = ../../external-configs/rex-rune/shortcuts.json;
 
@@ -52,12 +62,16 @@
 
             temporary=$(mktemp -- "$workspace.XXXXXX")
             trap 'rm -f -- "$temporary"' EXIT
-            ${lib.getExe pkgs.jq} -ne --slurpfile current "$source" --slurpfile preferences ${preferences} '
-              if ($current | length) == 0 then $preferences[0]
+            ${lib.getExe pkgs.jq} -ne --slurpfile current "$source" --slurpfile preferences ${preferences} \
+              --arg local_endpoint "unix://''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/rex/server.sock" \
+              --arg local_label ${lib.escapeShellArg osConfig.networking.hostName} '
+              (if ($current | length) == 0 then $preferences[0]
               elif ($current | length) == 1 and ($current[0] | type) == "object" then
                 $current[0] * $preferences[0]
               else error("Rex Rune workspace must contain a JSON object")
-              end
+              end)
+              | .hosts |= ((. // [{label: $local_label, endpoint: $local_endpoint}])
+                | map(if .endpoint == $local_endpoint then .remote_control = true else . end))
             ' > "$temporary"
 
             if ! cmp -s -- "$temporary" "$workspace"; then
