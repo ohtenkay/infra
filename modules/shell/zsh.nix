@@ -11,7 +11,7 @@
           syntaxHighlighting.enable = true;
           defaultKeymap = "viins";
           shellAliases = {
-            nrs = "nixos-rebuild switch --flake path:/home/ondrej/infra --sudo";
+            nrs = "sudo nixos-rebuild switch --flake path:/home/ondrej/infra";
             nfu = "nix flake update --flake path:/home/ondrej/infra";
             vpn-fi = "nmcli connection up \"VPN FI MU\" passwd-file ~/.config/vpn/fi-mu.pass";
           };
