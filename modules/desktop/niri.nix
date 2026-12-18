@@ -79,11 +79,10 @@
             _children = [
               {
                 output = {
-                  _args = [ "HDMI-A-1" ];
+                  _args = [ "PNP(BNQ) ZOWIE XL LCD CCK00714SL0" ];
                   focus-at-startup = { };
-                  mode = "2560x1440";
-                  # mode = "2560x1440@144.006";
-                  # scale = 1.25;
+                  mode = "1920x1080";
+                  scale = 1.0;
                 };
               }
               {
