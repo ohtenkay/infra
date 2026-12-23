@@ -32,5 +32,10 @@
     };
   };
 
-  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+  outputs =
+    inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (
+      # Path-based flake references also include Git-ignored devenv state.
+      inputs.import-tree.filterNot (inputs.nixpkgs.lib.hasInfix "/.devenv/") ./modules
+    );
 }
