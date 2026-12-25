@@ -10,7 +10,6 @@ in
       nixos.rex
       nixos.tailscale-desktop
       nixos.firefox
-      nixos.nordvpn-desktop
       nixos.greeter
       nixos.audio
       nixos.bluetooth

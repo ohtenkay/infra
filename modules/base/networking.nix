@@ -10,12 +10,8 @@
         ];
       };
 
-      services.nordvpn.enable = true;
-      networking.firewall.checkReversePath = "loose";
-
       users.users.ondrej.extraGroups = [
         "networkmanager"
-        "nordvpn"
       ];
 
       environment.systemPackages = with pkgs; [
