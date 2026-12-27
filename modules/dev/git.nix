@@ -69,6 +69,7 @@
                 ];
                 overrideGpg = true;
               };
+              update.method = "never";
             };
           };
 
